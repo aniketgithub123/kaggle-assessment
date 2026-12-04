@@ -1,0 +1,63 @@
+{"id": "Q01", "category": "single_passage", "question": "Which documentation evidence describes the removal of PyRun_String() and its re-exporting to maintain ABI compatibility?", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs\\raw\\python\\whatsnew\\changelog.html", "source_chunk_index": 1159}
+{"id": "Q02", "category": "single_passage", "question": "What is the effect of the multi-line string evaluation in the DataFrame's `eval` method? Specifically, how are the columns 'c' and 'd' updated in the DataFrame?", "expected_behavior": "answer", "target_docs": ["pandas"], "source_file": "docs\\raw\\pandas\\user_guide\\enhancingperf.html", "source_chunk_index": 22}
+{"id": "Q03", "category": "single_passage", "question": "How does the flat attribute of an ndarray object differ from the default iterator in terms of iterating over the entire array, and what is the C-style contiguous order mentioned for the flat attribute?", "expected_behavior": "answer", "target_docs": ["numpy"], "source_file": "docs\\raw\\numpy\\reference\\arrays.classes.html", "source_chunk_index": 25}
+{"id": "Q04", "category": "single_passage", "question": "How does FastAPI handle the combination of routers and path operations when the `APIRouter`s are not mounted and kept active?", "expected_behavior": "answer", "target_docs": ["fastapi"], "source_file": "docs\\raw\\fastapi\\tutorial\\bigger-applications.md", "source_chunk_index": 18}
+{"id": "Q05", "category": "single_passage", "question": "What is the significance of using the `strict` parameter in Pydantic's `model_validate_json` method for JSON parsing?", "expected_behavior": "answer", "target_docs": ["pydantic"], "source_file": "docs\\raw\\pydantic\\concepts\\json.md", "source_chunk_index": 0}
+{"id": "Q06", "category": "single_passage", "question": "What arguments can be passed to Python's range() function, and what does each argument control?", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs/raw/python/library/stdtypes.html", "source_chunk_index": 2}
+{"id": "Q07", "category": "single_passage", "question": "What is the purpose of the 'protocolname' parameter in the socket.getservbyname() and socket.getservbyport() functions, and what are the valid values for this parameter?", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs\\raw\\python\\library\\socket.html", "source_chunk_index": 33}
+{"id": "Q08", "category": "single_passage", "question": "What is the unit of measurement for the attribute `itemsize` of a numpy.ndarray object?", "expected_behavior": "answer", "target_docs": ["numpy"], "source_file": "docs\\raw\\numpy\\reference\\generated\\numpy.ndarray.itemsize.html", "source_chunk_index": 0}
+{"id": "Q09", "category": "single_passage", "question": "What is the purpose of the set_flags method and how does it differ from using the get_flags method on a MaildirMessage object?", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs\\raw\\python\\library\\mailbox.html", "source_chunk_index": 13}
+{
+  "id": "Q10",
+  "category": "table_lookup",
+  "question": "According to the table, which pandas extension types correspond to the NumPy types np.int8, np.int64, np.float32, and np.float64?",
+  "expected_behavior": "answer",
+  "target_docs": ["pandas"],
+  "source_file": "docs/raw/pandas/reference/arrays.html",
+  "source_chunk_index": 25
+}
+{
+  "id": "Q11",
+  "category": "table_lookup",
+  "question": "According to the NumPy data type table, how are numpy.complex64, numpy.complex128, and numpy.clongdouble represented in terms of their real and imaginary components?",
+  "expected_behavior": "answer",
+  "target_docs": ["numpy"],
+  "source_file": "docs/raw/numpy/user/basics.types.html",
+  "source_chunk_index": 17
+}
+{
+  "id": "Q12",
+  "category": "table_lookup",
+  "question": "According to the Python audit events table, what arguments are associated with resource.setrlimit and resource.prlimit, and how do their argument lists differ?",
+  "expected_behavior": "answer",
+  "target_docs": ["python"],
+  "source_file": "docs/raw/python/library/audit_events.html",
+  "source_chunk_index": 13
+}
+{
+  "id": "Q13",
+  "category": "table_lookup",
+  "question": "According to the NumPy datetime64 unit table, what do the units Y, M, W, and D represent, and which unit represents a day?",
+  "expected_behavior": "answer",
+  "target_docs": ["numpy"],
+  "source_file": "docs/raw/numpy/reference/arrays.datetime.html",
+  "source_chunk_index": 23
+}
+{
+  "id": "Q14",
+  "category": "multi_document",
+  "question": "An application uses both Pydantic v1 and v2 models during migration and also uses FastAPI-specific parameters such as Body, Query, and Form. Which FastAPI versions support this gradual migration, how can the application use these parameters with Pydantic v1 models, and what happens when upgrading to FastAPI 0.128.0 or later?",
+  "expected_behavior": "answer",
+  "target_docs": ["fastapi", "pydantic"],
+  "source_files": [
+    "docs/raw/fastapi/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "docs/raw/pydantic/migration.md"
+  ],
+  "source_chunk_indices": [5, 33]
+}
+{"id": "Q15", "category": "multi_document", "question": "How does the slicing behavior of pandas' DatetimeIndex differ from standard Python sequence slicing, and what is the significance of this difference in the context of retrieving specific time intervals from a dataset?", "expected_behavior": "answer", "target_docs": ["pandas", "numpy"], "source_files": ["docs\\raw\\pandas\\user_guide\\timeseries.html", "docs\\raw\\numpy\\reference\\generated\\numpy.generic.flags.html"]}
+{"id": "Q16", "category": "version_dependent", "question": "In Python 3.13, what is the change in the behavior of the isoformat() function when the timespec parameter is set to 'auto'?", "expected_behavior": "answer", "target_docs": ["python"], "version": "3.13", "source_file": "docs\\raw\\python\\library\\datetime.html", "source_chunk_index": 55}
+{"id": "Q17", "category": "unanswerable", "question": "What is the private administrator password for the production database used by these documentation projects?", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
+{"id": "Q18", "category": "unanswerable", "question": "What is the exact inference speed in tokens per second of Qwen2.5-3B on a specific AMD Ryzen 5 7520U laptop?", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
+{"id": "Q19", "category": "unanswerable", "question": "Which individual employee personally approves every pull request in all five documentation projects?", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
+{"id": "Q20", "category": "unanswerable", "question": "What is the current market price in Indian rupees of a pandas DataFrame?", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}

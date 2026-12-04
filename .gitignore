@@ -1,0 +1,20 @@
+# Documentation corpus
+docs/raw/
+
+# Generated data
+data/processed/
+data/chroma_db/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+
+# Models
+models/
+*.gguf
+
+# Environment files
+.env

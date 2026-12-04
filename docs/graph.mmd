@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	retrieve(retrieve)
+	grade(grade)
+	recover(recover)
+	generate(generate)
+	verify(verify)
+	finish(finish)
+	refuse_no_context(refuse_no_context)
+	refuse_unverified(refuse_unverified)
+	timeout(timeout)
+	regenerate(regenerate)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> retrieve;
+	generate -.-> recover;
+	generate -.-> refuse_no_context;
+	generate -.-> timeout;
+	generate -.-> verify;
+	grade -.-> generate;
+	grade -.-> recover;
+	grade -.-> refuse_no_context;
+	grade -.-> timeout;
+	recover --> retrieve;
+	regenerate --> generate;
+	retrieve --> grade;
+	verify -.-> finish;
+	verify -.-> refuse_unverified;
+	verify -.-> regenerate;
+	verify -.-> timeout;
+	finish --> __end__;
+	refuse_no_context --> __end__;
+	refuse_unverified --> __end__;
+	timeout --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

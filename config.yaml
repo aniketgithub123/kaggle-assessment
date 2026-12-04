@@ -1,0 +1,102 @@
+# Single configuration file. Nothing of this kind is hard-coded in the source.
+# Override the path with the environment variable RAG_CONFIG.
+
+paths:
+  docs_dir: docs/raw              # local copies of the documentation (HTML/MD/RST/TXT)
+  index_dir: data/index           # persisted index: SQLite + numpy + BM25 pickle
+  questions: questions.jsonl
+  results: results.jsonl
+  evaluation_dir: evaluation
+  graph_mermaid: docs/graph.mmd
+  trace_file: data/logs/trace.jsonl   # per-request node timings (set to "" to disable)
+
+# One entry per documentation set. `path` is relative to paths.docs_dir.
+# Pin ONE version per source and record the URL it was downloaded from.
+documents:
+  - {name: python,   path: python,   version: "3.13",  url: "https://docs.python.org/3.13/"}
+  - {name: pandas,   path: pandas,   version: "3.1.2", url: "https://pandas.pydata.org/docs/"}
+  - {name: numpy,    path: numpy,    version: "2.5", url: "https://numpy.org/doc/stable/"}
+  - {name: fastapi,  path: fastapi,  version: "0.165.1", url: "https://fastapi.tiangolo.com/"}
+  - {name: pydantic, path: pydantic, version: "2.14.4", url: "https://docs.pydantic.dev/latest/"}
+
+ingestion:
+  extensions: [".html", ".htm", ".md", ".rst", ".txt"]
+  skip_path_patterns:             # regexes on the posix relative path
+    - "(^|/)genindex"
+    - "(^|/)search\\.html$"
+    - "(^|/)py-modindex"
+    - "(^|/)_sources/"
+    - "(^|/)_static/"
+    - "(^|/)_modules/"
+    - "(^|/)_downloads/"
+
+chunking:
+  max_chars: 1400                 # soft limit for prose/code chunks (~350 tokens)
+  min_chars: 250                  # smaller trailing chunks are merged into the previous one
+  entry_max_chars: 2200           # function/class/method entries are kept whole up to this size
+  table_max_chars: 2800           # tables are kept whole up to this size, else split by rows
+  glue_intro_max_chars: 500       # short paragraph directly before a table/code stays with it
+
+embedding:
+  provider: sentence_transformers # sentence_transformers | hash (hash is for tests only)
+  model_path: models/bge-small-en-v1.5   # LOCAL directory, loaded with local_files_only
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  batch_size: 32
+  max_seq_length: 384
+  device: cpu
+
+retrieval:
+  top_k: 10                       # k reported for hit@k and passed to grading
+  dense_candidates: 60
+  bm25_candidates: 60
+  rrf_k: 60
+  dense_weight: 1.0
+  bm25_weight: 1.0
+  doc_mention_boost: 0.15         # boost docs explicitly named in the question
+  # recovery strategies, one per corrective retrieval loop, in order
+  recovery:
+    - {mode: keyword, top_k: 15, dense_weight: 0.5, bm25_weight: 1.5}
+    - {mode: per_doc, top_k: 15, per_doc_k: 3, dense_weight: 1.0, bm25_weight: 1.0}
+
+grading:                          # sufficiency judgement (explicit, stored in state)
+  top_n: 6                        # chunks examined
+  chunk_min_coverage: 0.35        # per-chunk idf-weighted query-term coverage to be retained
+  max_retained: 4
+  dense_low: 0.45                 # cosine mapped to 0 at this value ...
+  dense_high: 0.80                # ... and to 1 at this value
+  coverage_weight: 0.6
+  dense_weight: 0.4
+  sufficient_above: 0.70          # score >= -> sufficient without an LLM call
+  insufficient_below: 0.40        # score <  -> insufficient without an LLM call
+  use_llm_judge_in_band: true     # in between: ask the LLM (cost: one extra call)
+  # NOTE: the defaults above are UNCALIBRATED. Calibrate on dev questions, never on questions.jsonl.
+
+generation:
+  max_chunks_in_prompt: 4
+  evidence_chars_total: 3000      # keeps system+evidence+question+answer inside a 2048-token context
+  max_tokens: 220
+  temperature: 0.0
+
+verification:
+  use_llm: true                   # lexical checks always run; the LLM check costs one call
+  llm_max_tokens: 80
+  max_unsupported_tokens: 0       # salient answer tokens absent from cited evidence
+
+limits:
+  max_recovery_retrievals: 2      # corrective retrieval loops
+  max_regenerations: 1            # corrective generation loops
+  on_verification_failure: refuse # refuse | disclose
+
+llm:
+  provider: openai_compat         # openai_compat | stub (stub is for tests only)
+  base_url: "http://127.0.0.1:8080/v1"
+  model: "local-model"
+  timeout_s: 90
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  max_question_chars: 1000
+  request_timeout_s: 120          # hard limit -> HTTP 504 with a JSON body
+  deadline_margin_s: 10           # graph soft deadline = request_timeout_s - margin
+  max_concurrent_queries: 1       # llama-server runs with -np 1

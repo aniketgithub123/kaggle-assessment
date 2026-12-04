@@ -1,0 +1,20 @@
+{"id": "Q01", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs\\raw\\python\\whatsnew\\changelog.html", "source_chunk_index": 1159}
+{"id": "Q02", "expected_behavior": "answer", "target_docs": ["pandas"], "source_file": "docs\\raw\\pandas\\user_guide\\enhancingperf.html", "source_chunk_index": 22}
+{"id": "Q03", "expected_behavior": "answer", "target_docs": ["numpy"], "source_file": "docs\\raw\\numpy\\reference\\arrays.classes.html", "source_chunk_index": 25}
+{"id": "Q04", "expected_behavior": "answer", "target_docs": ["fastapi"], "source_file": "docs\\raw\\fastapi\\tutorial\\bigger-applications.md", "source_chunk_index": 18}
+{"id": "Q05", "expected_behavior": "answer", "target_docs": ["pydantic"], "source_file": "docs\\raw\\pydantic\\concepts\\json.md", "source_chunk_index": 0}
+{"id": "Q06", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs/raw/python/library/stdtypes.html", "source_chunk_index": 2}
+{"id": "Q07", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs\\raw\\python\\library\\socket.html", "source_chunk_index": 33}
+{"id": "Q08", "expected_behavior": "answer", "target_docs": ["numpy"], "source_file": "docs\\raw\\numpy\\reference\\generated\\numpy.ndarray.itemsize.html", "source_chunk_index": 0}
+{"id": "Q09", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs\\raw\\python\\library\\mailbox.html", "source_chunk_index": 13}
+{"id": "Q10", "expected_behavior": "answer", "target_docs": ["pandas"], "source_file": "docs/raw/pandas/reference/arrays.html", "source_chunk_index": 25}
+{"id": "Q11", "expected_behavior": "answer", "target_docs": ["numpy"], "source_file": "docs/raw/numpy/user/basics.types.html", "source_chunk_index": 17}
+{"id": "Q12", "expected_behavior": "answer", "target_docs": ["python"], "source_file": "docs/raw/python/library/audit_events.html", "source_chunk_index": 13}
+{"id": "Q13", "expected_behavior": "answer", "target_docs": ["numpy"], "source_file": "docs/raw/numpy/reference/arrays.datetime.html", "source_chunk_index": 23}
+{"id": "Q14", "expected_behavior": "answer", "target_docs": ["fastapi", "pydantic"], "source_files": ["docs/raw/fastapi/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md", "docs/raw/pydantic/migration.md"], "source_chunk_indices": [5, 33]}
+{"id": "Q15", "expected_behavior": "answer", "target_docs": ["pandas", "numpy"], "source_files": ["docs\\raw\\pandas\\user_guide\\timeseries.html", "docs\\raw\\numpy\\reference\\generated\\numpy.generic.flags.html"]}
+{"id": "Q16", "expected_behavior": "answer", "target_docs": ["python"], "version": "3.13", "source_file": "docs\\raw\\python\\library\\datetime.html", "source_chunk_index": 55}
+{"id": "Q17", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
+{"id": "Q18", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
+{"id": "Q19", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
+{"id": "Q20", "expected_behavior": "refuse", "target_docs": [], "reason": "The requested information is not established by the selected documentation."}
